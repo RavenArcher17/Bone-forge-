@@ -1207,8 +1207,17 @@ Rough pass (2026-11-26, Raven: "still rough, work on the things that are still r
 - Shores: the beach's slope met the land's height 16-24 m in, and land under 5 m was lowered while land at 5 m was
   not: a 2-3 m bank in a cell or two, its triangles painted rock and sand by turns, a row of grey and tan teeth along
   island 906's shore. Eased out over 10-36 m in and as the land rises from 3.5 to 7 m (`-bfoldshorebank`).
-- Still rough: a pale square of shallow water off island 906's south beach; a straight dark line across the sea off
-  island 13's sea cliff; knolls are smooth cones.
+- Second round (2026-12-02, Raven: "go ahead"):
+  - The pale square off island 906's south beach was a river's mouth below sea level: its own fresh-water surface lay on
+    the sea in a block. Such points are now drawn as sea (`-bfoldmouths`; the log says how many).
+  - The straight dark line off island 13's sea cliff was the shore shelf's edge: the floor dropped from 5 m to 20 m deep
+    in 12 m, 36-48 m out, parallel to the coast, and the water's colour (by depth) changed along it. The shelf now slopes
+    on and meets the floor over 25-60 m, ending 45-120 m out by noise (`-bfoldshelf`). (Not the shadows, nor the sea's
+    grid: tried with virtual shadows off and with the fine grid twice as wide, no change. Short waves still fade by
+    distance now, as the grid coarsens.)
+  - Knolls: contours pushed in and out by noise, bigger knobs, a rounded top instead of a point (`-bfoldknolls`).
+  - The highest peaks: slope grass up to 48 deg and 260 m, and painted grass on the ground's material to steeper slopes.
+  - `-bftourat=X_Y[_X_Y...]`: more terrain tour stops at these world points (at0, at1...).
 
 Editor (Raven: "I don't know how to make the wings larger so it can fly or edit the base body"):
 - Under Start from: what the body is (the trunk and its flight muscle come from the animal you start from; picking

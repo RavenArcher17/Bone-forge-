@@ -206,17 +206,23 @@ void ABFWorld::MakeLand()
 				const bool bStack = It.R < 30.f;
 				// (2026-11-22, Raven: "make the land look real": a knoll was a smooth grey cone. Now knobs 15-35 m across
 				// and gullies down its sides, its top off to one side; -bfoldislets: as before.)
-				const float K1 = FMath::Max(1.f - T, 0.f);
+				// (2026-12-02, Raven: "still rough": with grass on it a knoll was still a smooth cone, round in every contour.
+				// Its contours are now pushed in and out by noise (spurs and hollows down its sides, its top off-centre) and
+				// its knobs are bigger. -bfoldknolls: as before.)
+				static const bool bOldKnolls = FParse::Param(FCommandLine::Get(), TEXT("bfoldknolls"));
+				const FVector2D Qk(MX, MY);
+				const float Tw = (bOldIslets || bOldKnolls) ? T : T * (1.f + 0.3f * FMath::PerlinNoise2D(Qk / 40.f + SeaOff[2] * 1.9f) + 0.12f * FMath::PerlinNoise2D(Qk / 16.f + SeaOff[0] * 2.3f));
+				const float K1 = FMath::Max(1.f - Tw, 0.f);
 				float Rough = 0.f;
 				if (!bOldIslets)
 				{
 					const FVector2D Q(MX, MY);
-					const float Knobs = 0.22f * FMath::PerlinNoise2D(Q / 35.f + SeaOff[1] * 2.1f) + 0.12f * FMath::PerlinNoise2D(Q / 14.f + SeaOff[0] * 1.7f);
+					const float Knobs = (bOldKnolls ? 1.f : 1.4f) * 0.22f * FMath::PerlinNoise2D(Q / 35.f + SeaOff[1] * 2.1f) + 0.12f * FMath::PerlinNoise2D(Q / 14.f + SeaOff[0] * 1.7f);
 					const float Gl = 1.f - FMath::Min(FMath::Abs(FMath::PerlinNoise2D(Q / 22.f + SeaOff[2] * 0.9f)), 1.f);
 					Rough = It.Peak * (K1 * K1 * Knobs - K1 * (1.f - K1) * 0.5f * FMath::Max(Gl * Gl - 0.5f, 0.f));
 				}
 				const float Top = bStack ? It.Peak * (1.f - FMath::SmoothStep(0.75f, 1.f, T))
-					: 2.f + It.Peak * K1 * K1 + Rough + 3.f * Hills * K1;
+					: 2.f + It.Peak * (bOldKnolls ? K1 * K1 : K1 * K1 * (3.f - 2.f * K1)) + Rough + 3.f * Hills * K1;          // (2026-12-02: a rounded top, steepest half way down; K1 squared came to a point, steepest at its top)
 				const float Shelf = FMath::Lerp(-3.f, Floor, FMath::SmoothStep(1.f, 2.2f, T));          // (shallows round it)
 				Hh = FMath::Max(Hh, T < 1.f ? FMath::Max(Top, 1.5f * (1.f - T)) : Shelf);
 			}
@@ -2214,6 +2220,7 @@ void ABFWorld::MakeLand()
 				// painted rock and sand by turns, a row of grey and tan teeth along the shore, island 906. Now eased out
 				// over 10-36 m in and as the land rises from 3.5 to 7 m, so the beach rises into the land. -bfoldshorebank)
 				static const bool bOldBank = FParse::Param(FCommandLine::Get(), TEXT("bfoldshorebank"));
+				static const bool bOldShelf = FParse::Param(FCommandLine::Get(), TEXT("bfoldshelf"));
 				if (bOldBank && Kind[C] == 0 && DSea[C] <= 24.f && H[C] < 5.f && ToWater[C] >= 3)
 				{
 					const float Cap = 0.1f * SD[C];
@@ -2233,13 +2240,33 @@ void ABFWorld::MakeLand()
 						++ShoreLand;
 					}
 				}
-				else if (Kind[C] == 1 && DLand[C] <= 48.f)
+				else if (Kind[C] == 1 && DLand[C] <= (bOldShelf ? 48.f : 130.f))
 				{
-					const float Floor = FMath::Min(0.1125f * SD[C], 0.3f);
-					if (H[C] < Floor)
+					// (2026-12-02, Raven: "still rough": a straight dark line across the sea off island 13's sea cliff. The
+					// shelf off a shore ended 36-48 m out in a wall down to the old floor (5 m to 20 m deep in 12 m), parallel
+					// to the coast: the water's colour, which goes by its depth, changed along it in a line. Now the shelf goes
+					// on sloping down and meets the floor over 25-60 m, ending 45-120 m out by noise. -bfoldshelf: as before.)
+					if (bOldShelf)
 					{
-						H[C] = FMath::Lerp(Floor, H[C], FMath::SmoothStep(36.f, 48.f, DLand[C]));
-						++ShoreSea;
+						const float Floor = FMath::Min(0.1125f * SD[C], 0.3f);
+						if (H[C] < Floor)
+						{
+							H[C] = FMath::Lerp(Floor, H[C], FMath::SmoothStep(36.f, 48.f, DLand[C]));
+							++ShoreSea;
+						}
+					}
+					else
+					{
+						// (near the shore the smoothed distance, SD, as before: the raw one is stepped and the waterline went in zigzags)
+						const float Floor = FMath::Min(FMath::Lerp(0.1125f * SD[C], 0.3f - 0.1125f * (DLand[C] - 0.5f * CellM), FMath::SmoothStep(40.f, 56.f, DLand[C])), 0.3f);
+						const FVector2D Qs(float(C % N) * CellM, float(C / N) * CellM);
+						const float Ns = 0.5f + 0.5f * FMath::Clamp(FMath::PerlinNoise2D(Qs / 90.f + SeaOff[1] * 2.7f) * 1.4f + 0.3f * FMath::PerlinNoise2D(Qs / 31.f + SeaOff[2] * 1.3f), -1.f, 1.f);
+						const float End = 45.f + 75.f * Ns, Start = End - (25.f + 35.f * Ns);
+						if (H[C] < Floor && DLand[C] < End)
+						{
+							H[C] = FMath::Lerp(Floor, H[C], FMath::SmoothStep(Start, End, DLand[C]));
+							++ShoreSea;
+						}
 					}
 				}
 			}
@@ -2434,10 +2461,10 @@ void ABFWorld::MakeLand()
 			if (!bOldAlpine && B == EBFBiome::Rock && Kind[C] == 0 && ToWater[C] > 2 && !Gorge[C])
 			{
 				const float Patch = Fbm(2, MX / 70.f + 311.f, MY / 70.f - 97.f, 3) + 0.5f * Fbm(3, MX / 22.f + 53.f, MY / 22.f + 171.f, 2);
-				const float Cover = (1.f - FMath::SmoothStep(31.f, 44.f, SlopeDeg)) * (1.f - FMath::SmoothStep(110.f, 190.f, H[C]))
+				const float Cover = (1.f - FMath::SmoothStep(32.f, 48.f, SlopeDeg)) * (1.f - FMath::SmoothStep(160.f, 260.f, H[C]))          // (2026-12-02: to 48 deg and 260 m: the peaks were still bare grey)
 					* FMath::SmoothStep(-0.35f, 0.2f, Patch - 0.03f * FMath::Max(SlopeDeg - 30.f, 0.f));
 				if (Cover > 0.3f) { AlpineN.fetch_add(1); }
-				if (B == EBFBiome::Rock) { RockN.fetch_add(1); if (SlopeDeg < 44.f && H[C] < 190.f) { MidN.fetch_add(1); } }
+				if (B == EBFBiome::Rock) { RockN.fetch_add(1); if (SlopeDeg < 48.f && H[C] < 260.f) { MidN.fetch_add(1); } }
 				if (Cover > 0.f)
 				{
 					const float Dry = FMath::SmoothStep(-0.3f, 0.3f, Fbm(4, MX / 150.f - 233.f, MY / 150.f + 59.f, 2));
@@ -2540,10 +2567,23 @@ void ABFWorld::MakeLand()
 			}
 		});
 	}
+	// (2026-12-02, Raven: "still rough": where a river met the sea its own water ended square on the grid, a pale
+	// turquoise box off island 906's south beach with the sea's surf drawn along its straight edges. The last two river
+	// points before the sea, their bed under the sea's level, are sea now: the river's water isn't drawn there, the sea
+	// shows and has no shore there. -bfoldmouths: as before.)
+	static const bool bOldMouths = FParse::Param(FCommandLine::Get(), TEXT("bfoldmouths"));
+	auto MouthSea = [&](int32 C) { return !bOldMouths && Kind[C] == 3 && SeaSteps[C] <= 2 && H[C] < -0.1f && W[C] < 0.4f; };
+	int32 Mouths = 0;
+	SeaMouth.Init(0, N * N);
 	ShoreM.Init(1e6f, N * N);
 	for (int32 C = 0; C < N * N; ++C)
 	{
-		if (Kind[C] != 1)
+		if (MouthSea(C))
+		{
+			++Mouths;
+			SeaMouth[C] = 1;
+		}
+		if (Kind[C] != 1 && !MouthSea(C))
 		{
 			ShoreM[C] = 0.f;
 		}
@@ -2579,11 +2619,12 @@ void ABFWorld::MakeLand()
 	InfoPixels.SetNumUninitialized(N * N);
 	for (int32 C = 0; C < N * N; ++C)
 	{
-		const bool bSea = Kind[C] == 1;
+		const bool bSea = Kind[C] == 1 || MouthSea(C);
 		auto Byte = [](float V) { return uint8(FMath::Clamp(FMath::RoundToInt(V), 0, 255)); };
 		InfoPixels[C] = FColor(bSea ? Byte(-H[C] / 40.f * 255.f) : 0, bSea ? Byte(ShoreM[C] * 2.f) : 0,
 			Byte(127.5f + Flow[C].X / 3.f * 127.5f), Byte(127.5f + Flow[C].Y / 3.f * 127.5f));
 	}
+	UE_LOG(LogTemp, Display, TEXT("[BoneForge] world: %d river mouth points drawn as sea"), Mouths);
 	PlacePlants(ToWater, Kind);
 
 	float Lo = 1e9f, Hi = -1e9f;
@@ -2895,7 +2936,7 @@ void ABFWorld::BuildChunk(int32 CX, int32 CY)
 			// None over the sea (a river's mouth comes down to the sea's level in MakeLand and hands over to the sea there).
 			const uint8 ToSea = SeaSteps[C0];
 			WetV[y * V + x] = (W[C0] > 0.05f && W[C0] > H[C0]) ? 1 : 0;
-			if (Level > -999.f && ToSea > 0)
+			if (Level > -999.f && ToSea > 0 && !(SeaMouth.Num() == N * N && SeaMouth[C0]))
 			{
 				WIndex[y * V + x] = WVerts.Add(Origin + FVector(GX * CellCm, GY * CellCm, Level * 100.f));
 				WNormals.Add(FVector::UpVector);

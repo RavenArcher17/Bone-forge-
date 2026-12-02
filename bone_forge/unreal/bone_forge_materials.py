@@ -445,7 +445,7 @@ float green = saturate((c.g - max(c.r, c.b)) * 25.0 + edge * 0.6);          // (
 float sand = saturate((c.r - c.b) * 6.0 + edge * 0.5) * (1.0 - green);
 // (2026-11-26: where the paint says grass, bare rock only from ~45 deg, not 33: slopes the island paints with grass and
 // scrub patches (ABFWorld, the Rock biome's 30-44 deg) showed them as bare rock regardless)
-float rockAt = lerp(0.84, 0.7, green);
+float rockAt = lerp(0.84, 0.66, green);          // (2026-12-02: ~49 deg, was 0.7)
 float rock = saturate(max((rockAt - up) / 0.2 + edge * 0.6, saturate(1.0 - abs(c.r - c.b) * 8.0) * (1.0 - green) * 0.8));
 float mott = 1.0 + 0.05 * n0 + 0.06 * n1 + 0.06 * n2 + 0.05 * n3;
 float3 o3 = c * mott * (0.9 + 0.2 * (0.5 + 0.5 * broad));
@@ -541,7 +541,7 @@ float3 p = P / 100.0;
 float3 nn = normalize(N);
 float up = saturate(nn.z);
 float green = saturate((c.g - max(c.r, c.b)) * 12.0);
-float r = saturate(max((lerp(0.84, 0.7, green) - up) / 0.2, saturate(1.0 - abs(c.r - c.b) * 8.0) * (1.0 - green) * 0.8));
+float r = saturate(max((lerp(0.84, 0.66, green) - up) / 0.2, saturate(1.0 - abs(c.r - c.b) * 8.0) * (1.0 - green) * 0.8));
 float e = 0.04;
 float h0 = G.Hgt(p, r);
 float3 gr = float3(G.Hgt(p + float3(e, 0, 0), r) - h0, G.Hgt(p + float3(0, e, 0), r) - h0, G.Hgt(p + float3(0, 0, e), r) - h0) / e;
@@ -813,7 +813,10 @@ struct BFW
         f = f * f * (3.0 - 2.0 * f);
         return lerp(lerp(Hash(i), Hash(i + float2(1, 0)), f.x), lerp(Hash(i + float2(0, 1)), Hash(i + float2(1, 1)), f.x), f.y);
     }
-    float3 Swell(float2 p, float t, float amp, out float3 n)
+    // (2026-12-02, Raven: "still rough": a straight dark line across the sea 128 m out, where the sea's grid goes from
+    // 2 m steps to 4 m: the shortest waves (6-10 m) can't be drawn on it and its surface changed there in a line.
+    // Each wave now fades out as the grid's step, about its distance /64 past 128 m, nears a third of its length.)
+    float3 Swell(float2 p, float t, float amp, float distM, out float3 n)
     {
         float dirs[6] = { 35.0, 10.0, 58.0, 25.0, 80.0, -5.0 };
         float lens[6] = { 48.0, 33.0, 23.0, 15.5, 9.7, 6.3 };
@@ -825,7 +828,7 @@ struct BFW
             float2 d = float2(cos(a), sin(a));
             float k = 6.2831853 / lens[i];
             float w = sqrt(9.81 * k);
-            float A = amp * lens[i] / 115.0;
+            float A = amp * lens[i] / 115.0 * (1.0 - smoothstep(0.3, 0.5, max(2.0, distM / 64.0) / lens[i]));
             float ph = k * dot(d, p) - w * t + i * 1.7;
             float c = cos(ph);
             float sn = sin(ph);
@@ -873,7 +876,7 @@ float dist = length(D) / 100.0;
 
 SEA_WPO_HLSL = SEA_COMMON + r"""
 float3 n;
-float3 o = F.Swell(pm, T, Waves * F.SeaAmp(depth, dist), n);
+float3 o = F.Swell(pm, T, Waves * F.SeaAmp(depth, dist), dist, n);
 float band = frac(shore / 13.0 + T * 0.16);
 o.z += Waves * pow(saturate(sin(band * 6.2831853)), 3.0) * 0.22 * smoothstep(1.0, 6.0, shore) * (1.0 - smoothstep(20.0, 45.0, shore)) * step(0.02, inf.r);
 return o * 100.0;
@@ -881,7 +884,7 @@ return o * 100.0;
 
 SEA_NORMAL_HLSL = SEA_COMMON + r"""
 float3 nb;
-F.Swell(pm, T, Waves * F.SeaAmp(depth, dist), nb);
+F.Swell(pm, T, Waves * F.SeaAmp(depth, dist), dist, nb);
 float2 grad = -nb.xy / max(nb.z, 0.2);
 float sp = length(flow);
 float gust = (0.55 + 0.9 * F.Noise(pm * 0.04 + float2(T * 0.03, T * 0.02))) * lerp(0.5, 1.0, Waves);

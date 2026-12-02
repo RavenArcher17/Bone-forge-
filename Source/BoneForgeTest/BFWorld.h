@@ -249,6 +249,7 @@ private:
 	TArray<FColor> Colour;                     // the ground's colour at each point (by biome, blended)
 	TArray<FVector2f> Flow;                    // fresh water's current, m/s
 	TArray<float> ShoreM;                      // a point of sea: how far it is from the land, m (the surf runs in there)
+	TArray<uint8> SeaMouth;                    // a river point at its mouth drawn as sea (2026-12-02)
 	TArray<uint8> SeaSteps;                    // a point of land or fresh water: how many points from the sea (to 255)
 	TArray<float> Crown;                       // how much of each point trees' crowns cover (0..1+; paths through forest)
 	TArray<FColor> InfoPixels;                 // the water's map for its material (made with the land, uploaded once)

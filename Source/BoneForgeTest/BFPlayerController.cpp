@@ -9018,6 +9018,21 @@ void ABFPlayerController::TickRealismChecks(float DeltaTime)
 					TourAt.Reset();
 					TourNames.Reset();
 					I->TourPoints(TourAt, TourNames);
+					// (-bftourat=X_Y[_X_Y...]: more stops at these world points, named at0, at1..., 2026-12-02)
+					FString AtList;
+					if (FParse::Value(FCommandLine::Get(), TEXT("bftourat="), AtList))
+					{
+						TArray<FString> Parts;
+						AtList.ParseIntoArray(Parts, TEXT("_"));
+						for (int32 p = 0; p + 1 < Parts.Num(); p += 2)
+						{
+							float G = 0.f;
+							const FVector2D Xy(FCString::Atof(*Parts[p]), FCString::Atof(*Parts[p + 1]));
+							I->GroundAt(Xy, G);
+							TourAt.Add(FVector(Xy.X, Xy.Y, FMath::Max(G, float(I->GetActorLocation().Z))));
+							TourNames.Add(FString::Printf(TEXT("at%d"), p / 2));
+						}
+					}
 					for (int32 t = 0; t < TourAt.Num(); ++t)
 					{
 						UE_LOG(LogTemp, Display, TEXT("[BoneForge] terrain tour: %s at %s"), *TourNames[t], *TourAt[t].ToString());
