@@ -1,0 +1,13 @@
+{
+	"about": "An island in the Bone Forge testing ground: its clock, the plants eaten, its animals and you. Written by the game.",
+	"version": 1,
+	"seed": 1,
+	"saved": "2026-11-16 14:41:55",
+	"world":
+	{
+		"seed": 1,
+		"day": 1,
+		"hours": 12.43476390838623,
+		"eaten": []
+	}
+}

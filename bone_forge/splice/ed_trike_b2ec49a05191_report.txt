@@ -1,0 +1,17 @@
+143% Triceratops with T. rex legs 59% (180% thick), Brachiosaurus neck 70%, T. rex head 78%, Ankylosaurus tail 123%, arms 218%  (ed_trike_b2ec49a05191)
+
+Base trike, several section from trike.
+Lineage by mass: Ankylosaurus 10%, Triceratops 74%, Brachiosaurus 9%, Tyrannosaurus rex 7%
+Mass 52,917.27 kg; balance point [189.189, 0.0, 369.512] cm
+
+its head rides on the Brachiosaurus's neck, 484 cm from where it was
+the body tilts 31° head-up about its hips so its shoulders sit on the new front legs (+151 cm)
+upperarm_l: walking, shoulder turned to put the foot on the ground; as it stands on its donor
+upperarm_r: walking, shoulder turned to put the foot on the ground; as it stands on its donor
+its tail lifts 4° from the root to keep off the ground
+Grown at 143% of its size: 52,917.3 kg.
+
+Leg check: walks
+Legs hold it: the hind legs have 5.1 times the muscle their share of the weight needs.
+  hind: muscle 1,278.6 kN for 251.1 kN of weight (x5.09)
+  front: muscle 1,530.5 kN for 268.1 kN of weight (x5.71)

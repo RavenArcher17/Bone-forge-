@@ -1,0 +1,2637 @@
+{
+ "creature": "143% Triceratops with T. rex legs 59% (180% thick), Brachiosaurus neck 70%, T. rex head 78%, Ankylosaurus tail 123%, arms 218%",
+ "units": "centimetres and degrees",
+ "body_tilt": {
+  "tail_clear": 18,
+  "down": 5,
+  "up": 12,
+  "down_everyday": 3,
+  "up_everyday": 8,
+  "kind": "quadruped"
+ },
+ "axes": "Unreal: X forward, Y right, Z up; origin on the ground under the hip sockets; _l = left side (-Y), _r = right side (+Y)",
+ "angles": "from the neutral standing pose. bend: side-plane rotation (+ raises neck/head/tail, swings hip/shoulder forward, bends knee/elbow/ankle/toes more, opens jaw). side: left/right, or + = away from the body for hip/shoulder. twist: roll around the bone.",
+ "use": "limits are the most the bones and ligaments allow; keep everyday moves to about two thirds of them",
+ "joints": [
+  {
+   "name": "root",
+   "parent": null,
+   "position_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "section": "-",
+   "role": "on the ground under the hips; moves the whole creature",
+   "limits_deg": null
+  },
+  {
+   "name": "pelvis",
+   "parent": "root",
+   "position_cm": [
+    -35.893,
+    0.0,
+    312.741
+   ],
+   "section": "Core",
+   "role": "hips; parent of legs and tail",
+   "limits_deg": {
+    "bend": [
+     -5,
+     12
+    ],
+    "side": [
+     -8,
+     8
+    ],
+    "twist": [
+     -5,
+     5
+    ]
+   },
+   "basis": "estimate",
+   "limit_note": "whole-body tilt with the feet planted: limited by how far the front legs can shorten or lengthen against the hind legs over 2.8 m between hips and shoulders",
+   "tissue": [
+    [
+     -0.959,
+     0.0,
+     -32.604,
+     94.523,
+     93.522,
+     2.33,
+     2.6
+    ],
+    [
+     -0.734,
+     0.0,
+     -35.178,
+     104.533,
+     99.099,
+     2.31,
+     2.65
+    ],
+    [
+     -0.51,
+     -0.0,
+     -38.896,
+     115.544,
+     106.249,
+     2.32,
+     2.46
+    ],
+    [
+     -0.285,
+     0.0,
+     -42.471,
+     126.126,
+     112.684,
+     2.29,
+     2.47
+    ],
+    [
+     -0.06,
+     -0.0,
+     -46.618,
+     135.135,
+     118.261,
+     2.3,
+     2.6
+    ],
+    [
+     0.165,
+     0.0,
+     -52.767,
+     143.286,
+     124.839,
+     2.3,
+     2.49
+    ],
+    [
+     0.39,
+     0.0,
+     -56.485,
+     149.578,
+     127.985,
+     2.33,
+     2.62
+    ],
+    [
+     0.614,
+     0.0,
+     -60.775,
+     156.585,
+     131.56,
+     2.32,
+     2.54
+    ],
+    [
+     0.839,
+     0.0,
+     -62.777,
+     161.876,
+     132.704,
+     2.31,
+     2.49
+    ]
+   ]
+  },
+  {
+   "name": "spine_01",
+   "parent": "pelvis",
+   "position_cm": [
+    28.743,
+    0.0,
+    365.651
+   ],
+   "section": "Core",
+   "role": "back",
+   "limits_deg": {
+    "bend": [
+     -3,
+     3
+    ],
+    "side": [
+     -3,
+     3
+    ],
+    "twist": [
+     -2,
+     2
+    ]
+   },
+   "basis": "estimate",
+   "limit_note": "stiffened by bony tendons",
+   "tissue": [
+    [
+     0.063,
+     0.0,
+     -65.637,
+     167.024,
+     134.134,
+     2.32,
+     2.52
+    ],
+    [
+     0.286,
+     0.0,
+     -68.354,
+     172.172,
+     135.278,
+     2.31,
+     2.46
+    ],
+    [
+     0.509,
+     0.0,
+     -70.356,
+     176.319,
+     135.564,
+     2.35,
+     2.41
+    ],
+    [
+     0.732,
+     0.0,
+     -71.929,
+     179.465,
+     135.707,
+     2.37,
+     2.42
+    ],
+    [
+     0.954,
+     0.0,
+     -73.073,
+     181.324,
+     135.993,
+     2.39,
+     2.38
+    ]
+   ]
+  },
+  {
+   "name": "spine_02",
+   "parent": "spine_01",
+   "position_cm": [
+    99.242,
+    0.0,
+    412.269
+   ],
+   "section": "Core",
+   "role": "back",
+   "limits_deg": {
+    "bend": [
+     -3,
+     3
+    ],
+    "side": [
+     -3,
+     3
+    ],
+    "twist": [
+     -2,
+     2
+    ]
+   },
+   "basis": "estimate",
+   "limit_note": "stiffened by bony tendons",
+   "tissue": [
+    [
+     0.174,
+     0.0,
+     -72.93,
+     181.61,
+     134.849,
+     2.4,
+     2.46
+    ],
+    [
+     0.394,
+     0.0,
+     -74.503,
+     181.181,
+     134.134,
+     2.43,
+     2.38
+    ],
+    [
+     0.614,
+     0.0,
+     -75.933,
+     180.609,
+     131.703,
+     2.46,
+     2.37
+    ],
+    [
+     0.834,
+     -0.0,
+     -76.219,
+     179.608,
+     129.272,
+     2.45,
+     2.37
+    ]
+   ]
+  },
+  {
+   "name": "spine_03",
+   "parent": "spine_02",
+   "position_cm": [
+    178.75,
+    0.0,
+    444.158
+   ],
+   "section": "Core",
+   "role": "back",
+   "limits_deg": {
+    "bend": [
+     -3,
+     3
+    ],
+    "side": [
+     -3,
+     3
+    ],
+    "twist": [
+     -2,
+     2
+    ]
+   },
+   "basis": "estimate",
+   "limit_note": "stiffened by bony tendons",
+   "tissue": [
+    [
+     0.055,
+     0.0,
+     -75.933,
+     178.178,
+     126.984,
+     2.44,
+     2.38
+    ],
+    [
+     0.279,
+     0.0,
+     -76.076,
+     176.891,
+     123.981,
+     2.47,
+     2.37
+    ],
+    [
+     0.504,
+     0.0,
+     -76.648,
+     174.889,
+     120.978,
+     2.45,
+     2.32
+    ],
+    [
+     0.729,
+     0.0,
+     -75.647,
+     171.886,
+     117.689,
+     2.45,
+     2.4
+    ],
+    [
+     0.954,
+     0.0,
+     -74.646,
+     168.168,
+     113.828,
+     2.39,
+     2.49
+    ]
+   ]
+  },
+  {
+   "name": "chest",
+   "parent": "spine_03",
+   "position_cm": [
+    259.688,
+    0.0,
+    465.179
+   ],
+   "section": "Core",
+   "role": "shoulders and ribcage; parent of arms and neck",
+   "limits_deg": {
+    "bend": [
+     -3,
+     3
+    ],
+    "side": [
+     -3,
+     3
+    ],
+    "twist": [
+     -2,
+     2
+    ]
+   },
+   "basis": "estimate",
+   "limit_note": "stiffened by bony tendons",
+   "tissue": [
+    [
+     0.316,
+     0.0,
+     -74.646,
+     163.592,
+     111.111,
+     2.35,
+     2.35
+    ],
+    [
+     0.713,
+     0.0,
+     -72.93,
+     158.015,
+     109.109,
+     2.12,
+     2.46
+    ]
+   ]
+  },
+  {
+   "name": "neck_01",
+   "parent": "chest",
+   "position_cm": [
+    306.735,
+    0.0,
+    470.613
+   ],
+   "section": "Neck",
+   "role": "",
+   "limits_deg": {
+    "bend": [
+     -12,
+     3
+    ],
+    "side": [
+     -12,
+     12
+    ],
+    "twist": [
+     -2,
+     2
+    ]
+   },
+   "basis": "study-based",
+   "source": "Christian & Dzemski 2007, Brachiosaurus neck posture",
+   "limit_note": "whole neck -70 to +20 up and down, ±75 sideways, split over 6 joints; usual pose: mid-neck 60 to 70 degrees above level, head high; the head can reach the ground",
+   "tissue": [
+    [
+     0.044,
+     0.0,
+     2.803,
+     81.581,
+     65.165,
+     2.48,
+     2.49
+    ],
+    [
+     0.291,
+     0.0,
+     2.603,
+     75.275,
+     61.161,
+     2.39,
+     2.46
+    ],
+    [
+     0.539,
+     0.0,
+     1.902,
+     70.17,
+     58.058,
+     2.41,
+     2.42
+    ],
+    [
+     0.787,
+     0.0,
+     0.901,
+     65.666,
+     55.355,
+     2.42,
+     2.38
+    ]
+   ],
+   "lineage": "Brachiosaurus"
+  },
+  {
+   "name": "neck_02",
+   "parent": "neck_01",
+   "position_cm": [
+    316.888,
+    0.0,
+    586.872
+   ],
+   "section": "Neck",
+   "role": "",
+   "limits_deg": {
+    "bend": [
+     -12,
+     3
+    ],
+    "side": [
+     -12,
+     12
+    ],
+    "twist": [
+     -2,
+     2
+    ]
+   },
+   "basis": "study-based",
+   "source": "Christian & Dzemski 2007, Brachiosaurus neck posture",
+   "limit_note": "whole neck -70 to +20 up and down, ±75 sideways, split over 6 joints; usual pose: mid-neck 60 to 70 degrees above level, head high; the head can reach the ground",
+   "tissue": [
+    [
+     0.034,
+     0.0,
+     -0.1,
+     60.56,
+     53.153,
+     2.41,
+     2.41
+    ],
+    [
+     0.281,
+     0.0,
+     -1.201,
+     56.957,
+     51.251,
+     2.44,
+     2.38
+    ],
+    [
+     0.529,
+     0.0,
+     -2.102,
+     54.254,
+     49.95,
+     2.49,
+     2.34
+    ],
+    [
+     0.776,
+     0.0,
+     -2.903,
+     51.251,
+     49.249,
+     2.5,
+     2.31
+    ]
+   ],
+   "lineage": "Brachiosaurus"
+  },
+  {
+   "name": "neck_03",
+   "parent": "neck_02",
+   "position_cm": [
+    322.036,
+    0.0,
+    703.703
+   ],
+   "section": "Neck",
+   "role": "",
+   "limits_deg": {
+    "bend": [
+     -12,
+     3
+    ],
+    "side": [
+     -12,
+     12
+    ],
+    "twist": [
+     -2,
+     2
+    ]
+   },
+   "basis": "study-based",
+   "source": "Christian & Dzemski 2007, Brachiosaurus neck posture",
+   "limit_note": "whole neck -70 to +20 up and down, ±75 sideways, split over 6 joints; usual pose: mid-neck 60 to 70 degrees above level, head high; the head can reach the ground",
+   "tissue": [
+    [
+     0.023,
+     0.0,
+     -3.203,
+     48.448,
+     49.249,
+     2.51,
+     2.29
+    ],
+    [
+     0.269,
+     0.0,
+     -3.403,
+     46.146,
+     49.549,
+     2.49,
+     2.27
+    ],
+    [
+     0.514,
+     0.0,
+     -3.503,
+     44.144,
+     50.05,
+     2.48,
+     2.27
+    ],
+    [
+     0.76,
+     0.0,
+     -3.604,
+     42.242,
+     50.651,
+     2.49,
+     2.27
+    ]
+   ],
+   "lineage": "Brachiosaurus"
+  },
+  {
+   "name": "neck_04",
+   "parent": "neck_03",
+   "position_cm": [
+    326.755,
+    0.0,
+    821.249
+   ],
+   "section": "Neck",
+   "role": "",
+   "limits_deg": {
+    "bend": [
+     -12,
+     3
+    ],
+    "side": [
+     -12,
+     12
+    ],
+    "twist": [
+     -2,
+     2
+    ]
+   },
+   "basis": "study-based",
+   "source": "Christian & Dzemski 2007, Brachiosaurus neck posture",
+   "limit_note": "whole neck -70 to +20 up and down, ±75 sideways, split over 6 joints; usual pose: mid-neck 60 to 70 degrees above level, head high; the head can reach the ground",
+   "tissue": [
+    [
+     0.005,
+     0.0,
+     -3.604,
+     40.24,
+     51.151,
+     2.49,
+     2.28
+    ],
+    [
+     0.251,
+     0.0,
+     -3.704,
+     38.839,
+     51.251,
+     2.51,
+     2.28
+    ],
+    [
+     0.497,
+     0.0,
+     -3.904,
+     37.237,
+     51.251,
+     2.51,
+     2.31
+    ],
+    [
+     0.744,
+     0.0,
+     -3.804,
+     35.736,
+     50.951,
+     2.5,
+     2.32
+    ],
+    [
+     0.99,
+     0.0,
+     -3.303,
+     34.334,
+     50.55,
+     2.49,
+     2.33
+    ]
+   ],
+   "lineage": "Brachiosaurus"
+  },
+  {
+   "name": "neck_05",
+   "parent": "neck_04",
+   "position_cm": [
+    332.761,
+    0.0,
+    938.652
+   ],
+   "section": "Neck",
+   "role": "",
+   "limits_deg": {
+    "bend": [
+     -12,
+     3
+    ],
+    "side": [
+     -12,
+     12
+    ],
+    "twist": [
+     -2,
+     2
+    ]
+   },
+   "basis": "study-based",
+   "source": "Christian & Dzemski 2007, Brachiosaurus neck posture",
+   "limit_note": "whole neck -70 to +20 up and down, ±75 sideways, split over 6 joints; usual pose: mid-neck 60 to 70 degrees above level, head high; the head can reach the ground",
+   "tissue": [
+    [
+     0.236,
+     0.0,
+     -2.803,
+     33.233,
+     49.95,
+     2.48,
+     2.35
+    ],
+    [
+     0.482,
+     0.0,
+     -2.703,
+     32.132,
+     49.449,
+     2.44,
+     2.36
+    ],
+    [
+     0.728,
+     0.0,
+     -3.203,
+     31.131,
+     50.05,
+     2.4,
+     2.28
+    ],
+    [
+     0.974,
+     0.0,
+     -2.302,
+     30.53,
+     51.051,
+     2.34,
+     2.47
+    ]
+   ],
+   "lineage": "Brachiosaurus"
+  },
+  {
+   "name": "neck_06",
+   "parent": "neck_05",
+   "position_cm": [
+    343.772,
+    0.0,
+    1055.34
+   ],
+   "section": "Neck",
+   "role": "",
+   "limits_deg": {
+    "bend": [
+     -12,
+     3
+    ],
+    "side": [
+     -12,
+     12
+    ],
+    "twist": [
+     -2,
+     2
+    ]
+   },
+   "basis": "study-based",
+   "source": "Christian & Dzemski 2007, Brachiosaurus neck posture",
+   "limit_note": "whole neck -70 to +20 up and down, ±75 sideways, split over 6 joints; usual pose: mid-neck 60 to 70 degrees above level, head high; the head can reach the ground",
+   "tissue": [
+    [
+     0.229,
+     0.0,
+     1.001,
+     32.332,
+     52.853,
+     2.13,
+     2.37
+    ],
+    [
+     0.485,
+     0.0,
+     6.106,
+     32.833,
+     55.155,
+     2.94,
+     2.42
+    ],
+    [
+     0.741,
+     0.0,
+     9.409,
+     33.033,
+     59.359,
+     2.86,
+     2.25
+    ],
+    [
+     0.997,
+     0.0,
+     8.408,
+     32.633,
+     62.162,
+     2.78,
+     2.3
+    ],
+    [
+     1.253,
+     0.0,
+     21.421,
+     31.932,
+     46.346,
+     2.29,
+     4.0
+    ],
+    [
+     1.51,
+     0.0,
+     32.733,
+     29.83,
+     23.523,
+     2.01,
+     4.0
+    ]
+   ],
+   "lineage": "Brachiosaurus"
+  },
+  {
+   "name": "head",
+   "parent": "neck_06",
+   "position_cm": [
+    378.092,
+    0.0,
+    1162.876
+   ],
+   "section": "Head",
+   "role": "skull joint at the top of the neck",
+   "limits_deg": {
+    "bend": [
+     -20,
+     30
+    ],
+    "side": [
+     -15,
+     15
+    ],
+    "twist": [
+     -10,
+     10
+    ]
+   },
+   "basis": "estimate",
+   "lineage": "Tyrannosaurus rex"
+  },
+  {
+   "name": "jaw",
+   "parent": "head",
+   "position_cm": [
+    402.545,
+    0.0,
+    1133.418
+   ],
+   "section": "Head",
+   "role": "jaw hinge",
+   "limits_deg": {
+    "bend": [
+     0,
+     80
+    ],
+    "side": [
+     0,
+     0
+    ],
+    "twist": [
+     0,
+     0
+    ]
+   },
+   "basis": "study",
+   "source": "Lautenschlager 2015, jaw gape in theropods",
+   "limit_note": "widest gape 63 to 80; best biting gape about 32",
+   "lineage": "Tyrannosaurus rex"
+  },
+  {
+   "name": "head_end",
+   "parent": "head",
+   "position_cm": [
+    585.871,
+    0.0,
+    1252.68
+   ],
+   "section": "Head",
+   "role": "snout tip (end marker, no motion)",
+   "limits_deg": null,
+   "lineage": "Tyrannosaurus rex"
+  },
+  {
+   "name": "jaw_end",
+   "parent": "jaw",
+   "position_cm": [
+    599.027,
+    0.0,
+    1203.059
+   ],
+   "section": "Head",
+   "role": "lower jaw tip (end marker)",
+   "limits_deg": null,
+   "lineage": "Tyrannosaurus rex"
+  },
+  {
+   "name": "tail_01",
+   "parent": "pelvis",
+   "position_cm": [
+    -101.244,
+    0.0,
+    257.686
+   ],
+   "section": "Tail",
+   "role": "",
+   "limits_deg": {
+    "bend": [
+     -6.0,
+     2.0
+    ],
+    "side": [
+     -15,
+     15
+    ],
+    "twist": [
+     -3,
+     3
+    ]
+   },
+   "basis": "study-based",
+   "source": "Arbour 2009, ankylosaur tail club swing",
+   "limit_note": "free tail base gives the club its swing",
+   "tissue": [
+    [
+     0.233,
+     0.0,
+     1.231,
+     90.232,
+     72.467,
+     2.41,
+     2.45
+    ],
+    [
+     0.473,
+     0.0,
+     -0.704,
+     82.844,
+     65.607,
+     2.46,
+     2.4
+    ],
+    [
+     0.712,
+     0.0,
+     -3.518,
+     72.994,
+     58.923,
+     2.52,
+     2.34
+    ],
+    [
+     0.951,
+     0.0,
+     -4.573,
+     65.607,
+     53.822,
+     2.55,
+     2.32
+    ]
+   ],
+   "lineage": "Ankylosaurus",
+   "splice_note": "rest pose turned bend +2° to carry the tail, so its limits turned with it"
+  },
+  {
+   "name": "tail_02",
+   "parent": "tail_01",
+   "position_cm": [
+    -157.157,
+    0.0,
+    206.206
+   ],
+   "section": "Tail",
+   "role": "",
+   "limits_deg": {
+    "bend": [
+     -6.0,
+     2.0
+    ],
+    "side": [
+     -15,
+     15
+    ],
+    "twist": [
+     -3,
+     3
+    ]
+   },
+   "basis": "study-based",
+   "source": "Arbour 2009, ankylosaur tail club swing",
+   "limit_note": "free tail base gives the club its swing",
+   "tissue": [
+    [
+     0.187,
+     0.0,
+     -5.628,
+     58.747,
+     49.425,
+     2.61,
+     2.31
+    ],
+    [
+     0.423,
+     0.0,
+     -6.86,
+     51.36,
+     44.5,
+     2.67,
+     2.27
+    ],
+    [
+     0.658,
+     0.0,
+     -8.267,
+     45.731,
+     41.686,
+     2.75,
+     2.22
+    ],
+    [
+     0.893,
+     0.0,
+     -9.498,
+     40.103,
+     39.223,
+     2.87,
+     2.18
+    ]
+   ],
+   "lineage": "Ankylosaurus",
+   "splice_note": "rest pose turned bend +2° to carry the tail, so its limits turned with it"
+  },
+  {
+   "name": "tail_03",
+   "parent": "tail_02",
+   "position_cm": [
+    -217.074,
+    0.0,
+    157.443
+   ],
+   "section": "Tail",
+   "role": "",
+   "limits_deg": {
+    "bend": [
+     -4,
+     4
+    ],
+    "side": [
+     -15,
+     15
+    ],
+    "twist": [
+     -3,
+     3
+    ]
+   },
+   "basis": "study-based",
+   "source": "Arbour 2009, ankylosaur tail club swing",
+   "limit_note": "free tail base gives the club its swing",
+   "tissue": [
+    [
+     0.132,
+     0.0,
+     -11.433,
+     33.595,
+     36.761,
+     3.18,
+     2.16
+    ],
+    [
+     0.373,
+     0.0,
+     -12.84,
+     30.605,
+     35.178,
+     3.35,
+     2.12
+    ],
+    [
+     0.615,
+     0.0,
+     -14.247,
+     27.615,
+     33.595,
+     3.56,
+     2.09
+    ],
+    [
+     0.857,
+     0.0,
+     -15.654,
+     23.745,
+     32.188,
+     3.89,
+     2.05
+    ]
+   ],
+   "lineage": "Ankylosaurus"
+  },
+  {
+   "name": "tail_04",
+   "parent": "tail_03",
+   "position_cm": [
+    -276.133,
+    0.0,
+    111.111
+   ],
+   "section": "Tail",
+   "role": "club handle (stiff)",
+   "limits_deg": {
+    "bend": [
+     -1,
+     1
+    ],
+    "side": [
+     -1,
+     1
+    ],
+    "twist": [
+     0,
+     0
+    ]
+   },
+   "basis": "study-based",
+   "source": "Arbour 2009, ankylosaur tail club swing",
+   "limit_note": "club handle: interlocking bones swing as one stiff shaft",
+   "tissue": [
+    [
+     0.097,
+     0.0,
+     -16.358,
+     20.931,
+     31.133,
+     4.0,
+     2.02
+    ],
+    [
+     0.334,
+     -0.0,
+     -16.71,
+     20.051,
+     30.077,
+     4.0,
+     2.0
+    ],
+    [
+     0.571,
+     0.0,
+     -16.885,
+     19.172,
+     28.846,
+     4.0,
+     2.01
+    ],
+    [
+     0.808,
+     0.0,
+     -16.358,
+     18.293,
+     27.791,
+     4.0,
+     2.02
+    ]
+   ],
+   "lineage": "Ankylosaurus"
+  },
+  {
+   "name": "tail_05",
+   "parent": "tail_04",
+   "position_cm": [
+    -337.766,
+    0.0,
+    65.494
+   ],
+   "section": "Tail",
+   "role": "club handle (stiff)",
+   "limits_deg": {
+    "bend": [
+     -1,
+     1
+    ],
+    "side": [
+     -1,
+     1
+    ],
+    "twist": [
+     0,
+     0
+    ]
+   },
+   "basis": "study-based",
+   "source": "Arbour 2009, ankylosaur tail club swing",
+   "limit_note": "club handle: interlocking bones swing as one stiff shaft",
+   "tissue": [
+    [
+     0.046,
+     0.0,
+     -15.654,
+     17.589,
+     26.559,
+     4.0,
+     2.03
+    ],
+    [
+     0.284,
+     0.0,
+     -14.599,
+     17.061,
+     25.152,
+     4.0,
+     2.03
+    ],
+    [
+     0.521,
+     -0.0,
+     -13.544,
+     16.71,
+     24.097,
+     4.0,
+     2.04
+    ],
+    [
+     0.759,
+     0.0,
+     -11.785,
+     16.358,
+     23.217,
+     3.67,
+     2.08
+    ],
+    [
+     0.997,
+     0.0,
+     -8.794,
+     15.83,
+     21.986,
+     3.58,
+     2.19
+    ]
+   ],
+   "lineage": "Ankylosaurus"
+  },
+  {
+   "name": "tail_06",
+   "parent": "tail_05",
+   "position_cm": [
+    -400.114,
+    0.0,
+    21.45
+   ],
+   "section": "Tail",
+   "role": "club handle (stiff)",
+   "limits_deg": {
+    "bend": [
+     -1,
+     1
+    ],
+    "side": [
+     -1,
+     1
+    ],
+    "twist": [
+     0,
+     0
+    ]
+   },
+   "basis": "study-based",
+   "source": "Arbour 2009, ankylosaur tail club swing",
+   "limit_note": "club handle: interlocking bones swing as one stiff shaft",
+   "lineage": "Ankylosaurus"
+  },
+  {
+   "name": "tail_club",
+   "parent": "tail_06",
+   "position_cm": [
+    -436.15,
+    0.0,
+    2.86
+   ],
+   "section": "Tail",
+   "role": "tail club",
+   "limits_deg": {
+    "bend": [
+     0,
+     0
+    ],
+    "side": [
+     0,
+     0
+    ],
+    "twist": [
+     0,
+     0
+    ]
+   },
+   "basis": "estimate",
+   "limit_note": "fixed to the handle",
+   "lineage": "Ankylosaurus"
+  },
+  {
+   "name": "thigh_l",
+   "parent": "pelvis",
+   "position_cm": [
+    -4.576,
+    -121.55,
+    253.11
+   ],
+   "section": "Hip",
+   "role": "hip socket",
+   "limits_deg": {
+    "bend": [
+     -40,
+     35
+    ],
+    "side": [
+     -5,
+     20
+    ],
+    "twist": [
+     -10,
+     10
+    ]
+   },
+   "basis": "estimate",
+   "limit_note": "scaled down from measured bird hips (Manafzadeh & Padian 2018), where ligaments cut the bare-bone range by about half",
+   "tissue": [
+    [
+     -0.143,
+     2.734,
+     -1.367,
+     68.795,
+     105.851,
+     2.15,
+     2.1
+    ],
+    [
+     0.016,
+     -0.456,
+     0.0,
+     73.503,
+     116.177,
+     2.0,
+     2.05
+    ],
+    [
+     0.176,
+     -0.152,
+     -2.43,
+     77.604,
+     120.126,
+     2.0,
+     2.0
+    ],
+    [
+     0.335,
+     1.519,
+     -3.645,
+     78.97,
+     122.708,
+     2.0,
+     2.0
+    ],
+    [
+     0.493,
+     2.43,
+     -4.86,
+     76.237,
+     118.304,
+     2.0,
+     2.0
+    ],
+    [
+     0.653,
+     2.885,
+     -3.493,
+     70.77,
+     107.521,
+     2.0,
+     2.0
+    ],
+    [
+     0.812,
+     2.582,
+     -7.138,
+     65.302,
+     98.865,
+     2.2,
+     2.18
+    ],
+    [
+     0.968,
+     3.189,
+     -9.871,
+     60.595,
+     89.449,
+     2.15,
+     2.0
+    ]
+   ],
+   "lineage": "Tyrannosaurus rex"
+  },
+  {
+   "name": "calf_l",
+   "parent": "thigh_l",
+   "position_cm": [
+    27.456,
+    -134.134,
+    156.013
+   ],
+   "section": "Hip",
+   "role": "knee",
+   "limits_deg": {
+    "bend": [
+     -20,
+     60
+    ],
+    "side": [
+     0,
+     0
+    ],
+    "twist": [
+     0,
+     0
+    ]
+   },
+   "basis": "estimate",
+   "tissue": [
+    [
+     0.13,
+     3.949,
+     -18.224,
+     56.039,
+     78.97,
+     2.15,
+     2.0
+    ],
+    [
+     0.299,
+     3.341,
+     -19.287,
+     53.001,
+     76.54,
+     2.09,
+     2.04
+    ],
+    [
+     0.465,
+     2.278,
+     -12.149,
+     48.445,
+     71.984,
+     2.14,
+     2.0
+    ],
+    [
+     0.632,
+     1.063,
+     -5.315,
+     44.497,
+     62.265,
+     2.27,
+     2.0
+    ],
+    [
+     0.8,
+     -0.152,
+     2.734,
+     40.852,
+     47.23,
+     2.0,
+     2.0
+    ],
+    [
+     0.965,
+     -0.152,
+     -0.911,
+     38.422,
+     42.978,
+     2.0,
+     2.0
+    ]
+   ],
+   "lineage": "Tyrannosaurus rex"
+  },
+  {
+   "name": "foot_l",
+   "parent": "calf_l",
+   "position_cm": [
+    -2.86,
+    -123.266,
+    64.064
+   ],
+   "section": "Hip",
+   "role": "ankle",
+   "limits_deg": {
+    "bend": [
+     -40,
+     40
+    ],
+    "side": [
+     -5,
+     5
+    ],
+    "twist": [
+     0,
+     0
+    ]
+   },
+   "basis": "estimate",
+   "lineage": "Tyrannosaurus rex"
+  },
+  {
+   "name": "ball_l",
+   "parent": "foot_l",
+   "position_cm": [
+    27.456,
+    -125.84,
+    10.153
+   ],
+   "section": "Hip",
+   "role": "toe joints (ball of the foot)",
+   "limits_deg": {
+    "bend": [
+     -40,
+     60
+    ],
+    "side": [
+     0,
+     0
+    ],
+    "twist": [
+     0,
+     0
+    ]
+   },
+   "basis": "estimate",
+   "lineage": "Tyrannosaurus rex"
+  },
+  {
+   "name": "toe_end_l",
+   "parent": "ball_l",
+   "position_cm": [
+    78.078,
+    -125.84,
+    4.147
+   ],
+   "section": "Hip",
+   "role": "toe tip (end marker)",
+   "limits_deg": null,
+   "lineage": "Tyrannosaurus rex"
+  },
+  {
+   "name": "thigh_r",
+   "parent": "pelvis",
+   "position_cm": [
+    -4.576,
+    121.55,
+    253.11
+   ],
+   "section": "Hip",
+   "role": "hip socket",
+   "limits_deg": {
+    "bend": [
+     -40,
+     35
+    ],
+    "side": [
+     -5,
+     20
+    ],
+    "twist": [
+     -10,
+     10
+    ]
+   },
+   "basis": "estimate",
+   "limit_note": "scaled down from measured bird hips (Manafzadeh & Padian 2018), where ligaments cut the bare-bone range by about half",
+   "tissue": [
+    [
+     -0.143,
+     -2.734,
+     -1.367,
+     68.795,
+     105.851,
+     2.15,
+     2.1
+    ],
+    [
+     0.016,
+     0.456,
+     0.0,
+     73.503,
+     116.177,
+     2.0,
+     2.05
+    ],
+    [
+     0.176,
+     0.152,
+     -2.43,
+     77.604,
+     120.126,
+     2.0,
+     2.0
+    ],
+    [
+     0.335,
+     -1.519,
+     -3.645,
+     78.97,
+     122.708,
+     2.0,
+     2.0
+    ],
+    [
+     0.493,
+     -2.43,
+     -4.86,
+     76.237,
+     118.304,
+     2.0,
+     2.0
+    ],
+    [
+     0.653,
+     -2.885,
+     -3.493,
+     70.77,
+     107.521,
+     2.0,
+     2.0
+    ],
+    [
+     0.812,
+     -2.582,
+     -7.138,
+     65.302,
+     98.865,
+     2.2,
+     2.18
+    ],
+    [
+     0.968,
+     -3.189,
+     -9.871,
+     60.595,
+     89.449,
+     2.15,
+     2.0
+    ]
+   ],
+   "lineage": "Tyrannosaurus rex"
+  },
+  {
+   "name": "calf_r",
+   "parent": "thigh_r",
+   "position_cm": [
+    27.456,
+    134.134,
+    156.013
+   ],
+   "section": "Hip",
+   "role": "knee",
+   "limits_deg": {
+    "bend": [
+     -20,
+     60
+    ],
+    "side": [
+     0,
+     0
+    ],
+    "twist": [
+     0,
+     0
+    ]
+   },
+   "basis": "estimate",
+   "tissue": [
+    [
+     0.13,
+     -3.949,
+     -18.224,
+     56.039,
+     78.97,
+     2.15,
+     2.0
+    ],
+    [
+     0.299,
+     -3.341,
+     -19.287,
+     53.001,
+     76.54,
+     2.09,
+     2.04
+    ],
+    [
+     0.465,
+     -2.278,
+     -12.149,
+     48.445,
+     71.984,
+     2.14,
+     2.0
+    ],
+    [
+     0.632,
+     -1.063,
+     -5.315,
+     44.497,
+     62.265,
+     2.27,
+     2.0
+    ],
+    [
+     0.8,
+     0.152,
+     2.734,
+     40.852,
+     47.23,
+     2.0,
+     2.0
+    ],
+    [
+     0.965,
+     0.152,
+     -0.911,
+     38.422,
+     42.978,
+     2.0,
+     2.0
+    ]
+   ],
+   "lineage": "Tyrannosaurus rex"
+  },
+  {
+   "name": "foot_r",
+   "parent": "calf_r",
+   "position_cm": [
+    -2.86,
+    123.266,
+    64.064
+   ],
+   "section": "Hip",
+   "role": "ankle",
+   "limits_deg": {
+    "bend": [
+     -40,
+     40
+    ],
+    "side": [
+     -5,
+     5
+    ],
+    "twist": [
+     0,
+     0
+    ]
+   },
+   "basis": "estimate",
+   "lineage": "Tyrannosaurus rex"
+  },
+  {
+   "name": "ball_r",
+   "parent": "foot_r",
+   "position_cm": [
+    27.456,
+    125.84,
+    10.153
+   ],
+   "section": "Hip",
+   "role": "toe joints (ball of the foot)",
+   "limits_deg": {
+    "bend": [
+     -40,
+     60
+    ],
+    "side": [
+     0,
+     0
+    ],
+    "twist": [
+     0,
+     0
+    ]
+   },
+   "basis": "estimate",
+   "lineage": "Tyrannosaurus rex"
+  },
+  {
+   "name": "toe_end_r",
+   "parent": "ball_r",
+   "position_cm": [
+    78.078,
+    125.84,
+    4.147
+   ],
+   "section": "Hip",
+   "role": "toe tip (end marker)",
+   "limits_deg": null,
+   "lineage": "Tyrannosaurus rex"
+  },
+  {
+   "name": "upperarm_l",
+   "parent": "chest",
+   "position_cm": [
+    370.656,
+    -121.55,
+    398.97
+   ],
+   "section": "Shoulder",
+   "role": "shoulder socket",
+   "limits_deg": {
+    "bend": [
+     -30,
+     35
+    ],
+    "side": [
+     -10,
+     15
+    ],
+    "twist": [
+     -10,
+     10
+    ]
+   },
+   "basis": "study-based",
+   "source": "Fujiwara 2009, Triceratops hand and forelimb posture",
+   "limit_note": "semi-erect: elbows point outward",
+   "tissue": [
+    [
+     -0.348,
+     9.664,
+     3.429,
+     62.348,
+     74.818,
+     4.0,
+     2.0
+    ],
+    [
+     -0.162,
+     12.47,
+     -5.611,
+     95.392,
+     105.992,
+     2.35,
+     2.0
+    ],
+    [
+     0.023,
+     19.64,
+     -2.806,
+     106.615,
+     108.797,
+     2.43,
+     3.08
+    ],
+    [
+     0.207,
+     -0.935,
+     2.182,
+     82.923,
+     104.121,
+     2.37,
+     2.42
+    ],
+    [
+     0.39,
+     5.3,
+     7.482,
+     83.546,
+     101.316,
+     2.05,
+     2.16
+    ],
+    [
+     0.574,
+     7.17,
+     11.534,
+     80.741,
+     94.457,
+     2.05,
+     2.15
+    ],
+    [
+     0.759,
+     7.793,
+     14.028,
+     78.247,
+     86.352,
+     2.03,
+     2.11
+    ],
+    [
+     0.938,
+     4.676,
+     9.976,
+     79.494,
+     86.664,
+     2.07,
+     2.19
+    ]
+   ],
+   "lineage": "Triceratops"
+  },
+  {
+   "name": "lowerarm_l",
+   "parent": "upperarm_l",
+   "position_cm": [
+    245.96,
+    -205.777,
+    236.951
+   ],
+   "section": "Shoulder",
+   "role": "elbow",
+   "limits_deg": {
+    "bend": [
+     -34,
+     31
+    ],
+    "side": [
+     0,
+     0
+    ],
+    "twist": [
+     -5,
+     5
+    ]
+   },
+   "basis": "estimate",
+   "limit_note": "elbow opens from 90 to 155 degrees (180 = straight); drawn pose is 121",
+   "tissue": [
+    [
+     0.127,
+     5.923,
+     7.793,
+     77.312,
+     85.105,
+     2.19,
+     2.09
+    ],
+    [
+     0.35,
+     8.417,
+     7.793,
+     70.765,
+     78.87,
+     2.21,
+     2.14
+    ],
+    [
+     0.578,
+     3.741,
+     16.834,
+     66.401,
+     67.336,
+     2.13,
+     2.12
+    ],
+    [
+     0.803,
+     -0.935,
+     20.887,
+     62.971,
+     61.725,
+     2.02,
+     2.03
+    ],
+    [
+     1.018,
+     -2.182,
+     -6.547,
+     60.166,
+     82.923,
+     2.0,
+     3.38
+    ]
+   ],
+   "lineage": "Triceratops"
+  },
+  {
+   "name": "hand_l",
+   "parent": "lowerarm_l",
+   "position_cm": [
+    308.308,
+    -162.019,
+    74.789
+   ],
+   "section": "Shoulder",
+   "role": "wrist",
+   "limits_deg": {
+    "bend": [
+     -20,
+     20
+    ],
+    "side": [
+     -5,
+     5
+    ],
+    "twist": [
+     -10,
+     10
+    ]
+   },
+   "basis": "study-based",
+   "source": "Fujiwara 2009, Triceratops hand and forelimb posture",
+   "limit_note": "hand points forward and outward; little palm-down turn",
+   "lineage": "Triceratops"
+  },
+  {
+   "name": "finger_end_l",
+   "parent": "hand_l",
+   "position_cm": [
+    426.712,
+    -168.311,
+    18.733
+   ],
+   "section": "Shoulder",
+   "role": "fingertip (end marker)",
+   "limits_deg": null,
+   "lineage": "Triceratops"
+  },
+  {
+   "name": "upperarm_r",
+   "parent": "chest",
+   "position_cm": [
+    370.656,
+    121.55,
+    398.97
+   ],
+   "section": "Shoulder",
+   "role": "shoulder socket",
+   "limits_deg": {
+    "bend": [
+     -30,
+     35
+    ],
+    "side": [
+     -10,
+     15
+    ],
+    "twist": [
+     -10,
+     10
+    ]
+   },
+   "basis": "study-based",
+   "source": "Fujiwara 2009, Triceratops hand and forelimb posture",
+   "limit_note": "semi-erect: elbows point outward",
+   "tissue": [
+    [
+     -0.348,
+     -9.664,
+     3.429,
+     62.348,
+     74.818,
+     4.0,
+     2.0
+    ],
+    [
+     -0.162,
+     -12.47,
+     -5.611,
+     95.392,
+     105.992,
+     2.35,
+     2.0
+    ],
+    [
+     0.023,
+     -19.64,
+     -2.806,
+     106.615,
+     108.797,
+     2.43,
+     3.08
+    ],
+    [
+     0.207,
+     0.935,
+     2.182,
+     82.923,
+     104.121,
+     2.37,
+     2.42
+    ],
+    [
+     0.39,
+     -5.3,
+     7.482,
+     83.546,
+     101.316,
+     2.05,
+     2.16
+    ],
+    [
+     0.574,
+     -7.17,
+     11.534,
+     80.741,
+     94.457,
+     2.05,
+     2.15
+    ],
+    [
+     0.759,
+     -7.793,
+     14.028,
+     78.247,
+     86.352,
+     2.03,
+     2.11
+    ],
+    [
+     0.938,
+     -4.676,
+     9.976,
+     79.494,
+     86.664,
+     2.07,
+     2.19
+    ]
+   ],
+   "lineage": "Triceratops"
+  },
+  {
+   "name": "lowerarm_r",
+   "parent": "upperarm_r",
+   "position_cm": [
+    245.96,
+    205.777,
+    236.951
+   ],
+   "section": "Shoulder",
+   "role": "elbow",
+   "limits_deg": {
+    "bend": [
+     -34,
+     31
+    ],
+    "side": [
+     0,
+     0
+    ],
+    "twist": [
+     -5,
+     5
+    ]
+   },
+   "basis": "estimate",
+   "limit_note": "elbow opens from 90 to 155 degrees (180 = straight); drawn pose is 121",
+   "tissue": [
+    [
+     0.127,
+     -5.923,
+     7.793,
+     77.312,
+     85.105,
+     2.19,
+     2.09
+    ],
+    [
+     0.35,
+     -8.417,
+     7.793,
+     70.765,
+     78.87,
+     2.21,
+     2.14
+    ],
+    [
+     0.578,
+     -3.741,
+     16.834,
+     66.401,
+     67.336,
+     2.13,
+     2.12
+    ],
+    [
+     0.803,
+     0.935,
+     20.887,
+     62.971,
+     61.725,
+     2.02,
+     2.03
+    ],
+    [
+     1.018,
+     2.182,
+     -6.547,
+     60.166,
+     82.923,
+     2.0,
+     3.38
+    ]
+   ],
+   "lineage": "Triceratops"
+  },
+  {
+   "name": "hand_r",
+   "parent": "lowerarm_r",
+   "position_cm": [
+    308.308,
+    162.019,
+    74.789
+   ],
+   "section": "Shoulder",
+   "role": "wrist",
+   "limits_deg": {
+    "bend": [
+     -20,
+     20
+    ],
+    "side": [
+     -5,
+     5
+    ],
+    "twist": [
+     -10,
+     10
+    ]
+   },
+   "basis": "study-based",
+   "source": "Fujiwara 2009, Triceratops hand and forelimb posture",
+   "limit_note": "hand points forward and outward; little palm-down turn",
+   "lineage": "Triceratops"
+  },
+  {
+   "name": "finger_end_r",
+   "parent": "hand_r",
+   "position_cm": [
+    426.712,
+    168.311,
+    18.733
+   ],
+   "section": "Shoulder",
+   "role": "fingertip (end marker)",
+   "limits_deg": null,
+   "lineage": "Triceratops"
+  }
+ ],
+ "mass_kg": {
+  "total": 52917.2686,
+  "by_section": {
+   "Hip (leg)": 2096.0131,
+   "Shoulder (arm)": 17684.9899,
+   "Core": 23985.574,
+   "Tail": 2967.8362,
+   "Neck": 4632.558,
+   "Head": 1550.2976
+  }
+ },
+ "balance_point_cm": [
+  189.189,
+  0.0,
+  369.512
+ ],
+ "collision_capsules": [
+  {
+   "bone": "tail_05",
+   "from_joint": "tail_06",
+   "to_joint": "tail_05",
+   "radius_cm": 19.877,
+   "length_cm": 76.1618,
+   "mass_kg": 91.1475
+  },
+  {
+   "bone": "tail_04",
+   "from_joint": "tail_05",
+   "to_joint": "tail_04",
+   "radius_cm": 23.5664,
+   "length_cm": 76.1618,
+   "mass_kg": 134.841
+  },
+  {
+   "bone": "tail_03",
+   "from_joint": "tail_04",
+   "to_joint": "tail_03",
+   "radius_cm": 30.9595,
+   "length_cm": 76.1618,
+   "mass_kg": 251.0724
+  },
+  {
+   "bone": "tail_02",
+   "from_joint": "tail_03",
+   "to_joint": "tail_02",
+   "radius_cm": 45.5598,
+   "length_cm": 76.1618,
+   "mass_kg": 640.6879
+  },
+  {
+   "bone": "tail_01",
+   "from_joint": "tail_02",
+   "to_joint": "tail_01",
+   "radius_cm": 69.8269,
+   "length_cm": 76.1618,
+   "mass_kg": 1850.0756
+  },
+  {
+   "bone": "pelvis",
+   "from_joint": "tail_01",
+   "to_joint": "pelvis",
+   "radius_cm": 110.4532,
+   "length_cm": 76.1618,
+   "mass_kg": 2344.1145
+  },
+  {
+   "bone": "pelvis",
+   "from_joint": "pelvis",
+   "to_joint": "spine_01",
+   "radius_cm": 139.139,
+   "length_cm": 84.37,
+   "mass_kg": 3995.0516
+  },
+  {
+   "bone": "spine_01",
+   "from_joint": "spine_01",
+   "to_joint": "spine_02",
+   "radius_cm": 154.011,
+   "length_cm": 84.227,
+   "mass_kg": 5256.5253
+  },
+  {
+   "bone": "spine_02",
+   "from_joint": "spine_02",
+   "to_joint": "spine_03",
+   "radius_cm": 156.156,
+   "length_cm": 84.227,
+   "mass_kg": 5455.0204
+  },
+  {
+   "bone": "spine_03",
+   "from_joint": "spine_03",
+   "to_joint": "chest",
+   "radius_cm": 143.858,
+   "length_cm": 84.37,
+   "mass_kg": 4380.5206
+  },
+  {
+   "bone": "chest",
+   "from_joint": "chest",
+   "to_joint": "neck_01",
+   "radius_cm": 124.839,
+   "length_cm": 47.619,
+   "mass_kg": 2554.5288
+  },
+  {
+   "bone": "neck_01",
+   "from_joint": "neck_01",
+   "to_joint": "neck_02",
+   "radius_cm": 63.7637,
+   "length_cm": 117.2171,
+   "mass_kg": 1477.2333
+  },
+  {
+   "bone": "neck_02",
+   "from_joint": "neck_02",
+   "to_joint": "neck_03",
+   "radius_cm": 51.9519,
+   "length_cm": 117.2171,
+   "mass_kg": 904.2379
+  },
+  {
+   "bone": "neck_03",
+   "from_joint": "neck_03",
+   "to_joint": "neck_04",
+   "radius_cm": 46.8468,
+   "length_cm": 117.3172,
+   "mass_kg": 709.1845
+  },
+  {
+   "bone": "neck_04",
+   "from_joint": "neck_04",
+   "to_joint": "neck_05",
+   "radius_cm": 43.5435,
+   "length_cm": 117.3172,
+   "mass_kg": 597.2781
+  },
+  {
+   "bone": "neck_05",
+   "from_joint": "neck_05",
+   "to_joint": "neck_06",
+   "radius_cm": 39.8398,
+   "length_cm": 117.2171,
+   "mass_kg": 484.5411
+  },
+  {
+   "bone": "neck_06",
+   "from_joint": "neck_06",
+   "to_joint": "head",
+   "radius_cm": 39.3393,
+   "length_cm": 112.8127,
+   "mass_kg": 460.0889
+  },
+  {
+   "bone": "head",
+   "from_joint": "head",
+   "to_joint": "head_end",
+   "radius_cm": 61.4614,
+   "length_cm": 226.3118,
+   "mass_kg": 1550.2976
+  },
+  {
+   "bone": "thigh (l, r)",
+   "from_joint": "thigh_l",
+   "to_joint": "calf_l",
+   "radius_cm": 45.4025,
+   "length_cm": 102.1735,
+   "mass_kg": 678.2055
+  },
+  {
+   "bone": "calf (l, r)",
+   "from_joint": "calf_l",
+   "to_joint": "foot_l",
+   "radius_cm": 17.3173,
+   "length_cm": 96.8539,
+   "mass_kg": 79.1378
+  },
+  {
+   "bone": "foot (l, r)",
+   "from_joint": "foot_l",
+   "to_joint": "ball_l",
+   "radius_cm": 18.8331,
+   "length_cm": 61.9333,
+   "mass_kg": 65.6134
+  },
+  {
+   "bone": "ball (l, r)",
+   "from_joint": "ball_l",
+   "to_joint": "toe_end_l",
+   "radius_cm": 34.7776,
+   "length_cm": 50.9652,
+   "mass_kg": 225.0557
+  },
+  {
+   "bone": "upperarm (l, r)",
+   "from_joint": "upperarm_l",
+   "to_joint": "lowerarm_l",
+   "radius_cm": 88.2167,
+   "length_cm": 204.5043,
+   "mass_kg": 4662.7738
+  },
+  {
+   "bone": "lowerarm (l, r)",
+   "from_joint": "lowerarm_l",
+   "to_joint": "hand_l",
+   "radius_cm": 62.6626,
+   "length_cm": 173.6449,
+   "mass_kg": 1875.5922
+  },
+  {
+   "bone": "hand (l, r)",
+   "from_joint": "hand_l",
+   "to_joint": "finger_end_l",
+   "radius_cm": 73.2589,
+   "length_cm": 130.9308,
+   "mass_kg": 2303.971
+  }
+ ],
+ "gaits": {
+  "walk": {
+   "speed_m_s": 2.35,
+   "stride_m": 4.88,
+   "stride_time_s": 2.08,
+   "name": "walk"
+  },
+  "fast": {
+   "speed_m_s": 7.88,
+   "stride_m": 8.61,
+   "stride_time_s": 1.09,
+   "name": "trot"
+  }
+ },
+ "footfall_order": "left hind, left front, right hind, right front (quarter-stride apart)",
+ "tissue_note": "tissue: the flesh around a bone, the body's muscle anchors: stations [t along the bone (0 its joint, 1 the next), centre across (cm, + right), centre up, half-width, half-height], in the bone's frame; the flesh flows from station to station along each chain of bones (body_tools/grow_body.py measures them from the hand-built body and grows bodies from them). Feet, hands, heads and other bone parts keep their own meshes.",
+ "leg_check": {
+  "weight_n": 519118.4,
+  "muscle_stress_n_cm2": 30.0,
+  "walk_margin": 2.0,
+  "pairs": {
+   "hind": {
+    "muscle_n": 1278598.5,
+    "load_n": 251052.3,
+    "ratio": 5.09
+   },
+   "front": {
+    "muscle_n": 1530503.7,
+    "load_n": 268066.1,
+    "ratio": 5.71
+   }
+  },
+  "verdict": "walks",
+  "summary": "Legs hold it: the hind legs have 5.1 times the muscle their share of the weight needs."
+ },
+ "swim_check": {
+  "density_kg_m3": 948.8,
+  "water_kg_m3": 1000.0,
+  "neck_raise_deg": 17.0,
+  "thrust_n": 7022.8,
+  "frontal_area_m2": 7.62,
+  "pitch_deg": -57.1,
+  "roll_deg": 0.0,
+  "com_depth_cm": 216.6,
+  "back_out_cm": 0.5,
+  "nostril_clear_cm": -70.6,
+  "nostril_clear_raised_cm": 119.9,
+  "speed_ms": 1.4,
+  "tippy": true,
+  "passive_roll_deg": 57.6,
+  "verdict": "swims",
+  "summary": "Swims: floats 57 degrees nose-down with its back 0 cm out of the water, holds its nostrils 120 cm clear and paddles at about 1.4 m/s (its legs push 7,023 N against the drag of 7.6 m² of body under water), but it's tippy: left to itself it would roll 58 degrees onto its side, so it paddles to stay upright, which costs it a fifth of its speed."
+ },
+ "climb_check": {
+  "grip_by_species": {
+   "trex": 0.9,
+   "raptor": 1.0,
+   "ptera": 1.0,
+   "brachio": 0.8,
+   "trike": 0.75,
+   "ankylo": 0.75
+  },
+  "climb_push": 1.5,
+  "crawl_share": 0.25,
+  "lean_in": 0.5,
+  "max_deg": 39.4,
+  "grip": 0.82,
+  "grip_deg": 39.4,
+  "strength_deg": 53.9,
+  "speed_share": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.782
+  ],
+  "speed_step_deg": 5,
+  "verdict": "grip",
+  "why": "its clawed toes and hoof-like toes slip",
+  "summary": "Climbs slopes up to 39 degrees: steeper than that its clawed toes and hoof-like toes slip. It slows as the slope steepens: 100% of its walking speed at 20 degrees, 82% at its limit."
+ },
+ "gait_check": {
+  "base": "trike",
+  "leg_height_cm": 317.8,
+  "base_leg_height_cm": 150.9,
+  "ratio": 5.09,
+  "base_ratio": 2.69,
+  "summary": "Gaits from its legs: 3.2 m high against the Triceratops's 1.5 m, 5.1 times as strong as their load against 2.7: it walks at 2.4 m/s (4.9 m strides) and its trot reaches 7.9 m/s."
+ },
+ "flight_muscle_kg": 818.778,
+ "splice": {
+  "base": "trike",
+  "donor": "trike",
+  "section": "several",
+  "swapped": "143% Triceratops with T. rex legs 59% (180% thick), Brachiosaurus neck 70%, T. rex head 78%, Ankylosaurus tail 123%, arms 218%",
+  "lineage_kg": {
+   "Ankylosaurus": 5311.94,
+   "Triceratops": 39326.32,
+   "Brachiosaurus": 4632.56,
+   "Tyrannosaurus rex": 3646.32
+  },
+  "lineage_share": {
+   "Ankylosaurus": 0.1,
+   "Triceratops": 0.743,
+   "Brachiosaurus": 0.088,
+   "Tyrannosaurus rex": 0.069
+  },
+  "wings": false,
+  "notes": [
+   "its head rides on the Brachiosaurus's neck, 484 cm from where it was",
+   "the body tilts 31° head-up about its hips so its shoulders sit on the new front legs (+151 cm)",
+   "upperarm_l: walking, shoulder turned to put the foot on the ground; as it stands on its donor",
+   "upperarm_r: walking, shoulder turned to put the foot on the ground; as it stands on its donor",
+   "its tail lifts 4° from the root to keep off the ground",
+   "Grown at 143% of its size: 52,917.3 kg."
+  ],
+  "made_by": "splice/compose.py (body grown by body_tools/grow_body.py)",
+  "flags": [
+   "Size mismatch: this head weighs 530 kg where the Triceratops's weighs 1,603 kg.",
+   "Size mismatch: these arms weigh 6,048 kg where the Triceratops's weigh 584 kg."
+  ],
+  "recipe": {
+   "base": "trike",
+   "size": 1.43,
+   "sections": {
+    "Head": {
+     "donor": "trex",
+     "scale": "fit",
+     "thick": 1.0,
+     "move": 0.0
+    },
+    "Neck": {
+     "donor": "brachio",
+     "scale": 0.7,
+     "thick": 1.0,
+     "move": 0.0
+    },
+    "Tail": {
+     "donor": "ankylo",
+     "scale": "fit",
+     "thick": 1.0,
+     "move": 0.0
+    },
+    "Hip": {
+     "donor": "trex",
+     "scale": "fit",
+     "thick": 1.8,
+     "move": 0.0
+    },
+    "Shoulder": {
+     "donor": "trike",
+     "scale": 2.18,
+     "thick": 1.0,
+     "move": 0.0
+    }
+   }
+  }
+ }
+}

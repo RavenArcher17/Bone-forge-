@@ -1,0 +1,27 @@
+{
+	"about": "An island in the Bone Forge testing ground: its clock, the plants eaten, its animals and you. Written by the game.",
+	"version": 1,
+	"seed": 867564534,
+	"saved": "2026-11-16 14:32:17",
+	"world":
+	{
+		"seed": 867564534,
+		"day": 2,
+		"hours": 0.22289471328258514,
+		"eaten": []
+	},
+	"you":
+	{
+		"body": "ed_trike_b2ec49a05191",
+		"at": [
+			1005668,
+			19221,
+			3784
+		],
+		"yaw": 77,
+		"full": 0.68216913938522339,
+		"thirst": 0.25349390506744385,
+		"tired": 0.12139774113893509,
+		"health": 1
+	}
+}
